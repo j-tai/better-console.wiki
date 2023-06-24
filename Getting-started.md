@@ -1,6 +1,8 @@
 ## Requirements
 
 * Any Linux distribution. Windows and macOS are not supported.
+    * macOS might work.
+    * Windows might work under WSL.
 
 ## Setting up the server
 
@@ -9,7 +11,7 @@ If you do not want to execute commands from better-console, you can skip this se
 If you want to be able to execute commands, the server must receive input from the named pipe `console`. To do this, put this in your startup script:
 
 ```bash
-if [ ! -e console ]; then
+if ! [ -e console ]; then
     mkfifo -m 600 console
 fi
 
@@ -24,4 +26,4 @@ echo 'say Hello!' > console
 
 ## Running better-console
 
-To run better-console, simply change directory to the server's root, and run the application.
+To run better-console, simply `cd` to the server's root directory, and run `better-console`.
